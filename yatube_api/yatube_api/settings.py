@@ -16,6 +16,8 @@ ALLOWED_HOSTS = ['*']
 
 # Application definition
 
+# yatube_api/settings.py
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -23,8 +25,22 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',  # добавляем DRF
+    'rest_framework.authtoken',  # добавляем токен аутентификацию
     'posts.apps.PostsConfig',
+    'api.apps.ApiConfig',  # добавляем наше API приложение
 ]
+
+# Добавляем настройки REST Framework
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',  # добавить для админки
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+    ]
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
